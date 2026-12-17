@@ -1,0 +1,13 @@
+{
+  "name": "@funding/quant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Public edition: the protocol's constants, tuned parameters, WAD helpers and fee rules. The reference pricing model, backtests and test vectors are private.",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

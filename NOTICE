@@ -1,0 +1,21 @@
+PerpFunding
+===========
+
+A fixed-for-floating funding-rate swap market on Solana that references Phoenix Perpetuals
+funding. This public repository holds the app layer only; see README.md.
+
+Reference product: Tokos Rates (https://www.tokos.tech/docs)
+  The product ideas (quote curve, cover, margin, liquidation, fee vesting, freshness and freeze
+  rules) follow the public Tokos Rates documentation. No Tokos code is copied; its pages are used
+  for ideas only.
+
+Phoenix: Ellipsis Labs
+  This repository uses the npm package @ellipsis-labs/rise (MIT licence, shipped with the
+  package) to read Phoenix accounts. Phoenix's public account layouts
+  (https://github.com/Ellipsis-Labs/rise-public, MIT) are used in the private program.
+
+Market data: CoinGecko API (https://www.coingecko.com/en/api)
+  Venue funding rates, open interest, basis and spot prices. Credited in the app as
+  "Data powered by CoinGecko".
+
+Each file that ports third-party logic carries an attribution header naming its source.

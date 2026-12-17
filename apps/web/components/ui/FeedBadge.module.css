@@ -1,0 +1,100 @@
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+.button {
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-11);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.button:hover,
+.button[aria-expanded="true"] {
+  color: var(--text);
+  border-color: var(--accent-line);
+}
+
+.panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 8px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: var(--shadow);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--text-2);
+  text-align: left;
+  white-space: normal;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel strong,
+.panel b {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .panel {
+    right: auto;
+    left: 0;
+  }
+}
+
+.button[data-badge] {
+  border: 1px solid var(--line-strong);
+  color: var(--text-2);
+}
+
+.button[data-badge] i {
+  background: var(--text-3);
+}
+
+.button[data-badge="Live"] {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.button[data-badge="Live"] i {
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-line);
+  animation: livePulse 2.4s ease-out infinite;
+}
+
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-line);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+/* Not Live: a hollow dot and a strong outline, never the PnL colours. */
+.button[data-badge="Late"],
+.button[data-badge="Paused"],
+.button[data-badge="Frozen"] {
+  border-color: var(--accent-line);
+  background: var(--warn-soft);
+  color: var(--text);
+}
+
+.button[data-badge="Late"] i,
+.button[data-badge="Paused"] i,
+.button[data-badge="Frozen"] i {
+  background: transparent;
+  border: 1.5px solid var(--text);
+}

@@ -1,0 +1,55 @@
+{
+ "recordedAt": "2026-12-11T19:45:33Z",
+ "url": "https://fapi.binance.com/fapi/v1/fundingInfo",
+ "note": "TRIMMED: the response held 842 symbols; only ['BTCUSDT', 'ETHUSDT', 'HYPEUSDC', 'HYPEUSDT', 'SOLUSDT', 'XAUUSDT'] are kept, in their original order and unchanged.",
+ "body": [
+  {
+   "symbol": "HYPEUSDT",
+   "adjustedFundingRateCap": "0.02000000",
+   "adjustedFundingRateFloor": "-0.02000000",
+   "fundingIntervalHours": 4,
+   "disclaimer": false,
+   "updateTime": 1748601134819
+  },
+  {
+   "symbol": "XAUUSDT",
+   "adjustedFundingRateCap": "0.00500000",
+   "adjustedFundingRateFloor": "-0.00500000",
+   "fundingIntervalHours": 4,
+   "disclaimer": false,
+   "updateTime": 1769796333728
+  },
+  {
+   "symbol": "HYPEUSDC",
+   "adjustedFundingRateCap": "0.02000000",
+   "adjustedFundingRateFloor": "-0.02000000",
+   "fundingIntervalHours": 4,
+   "disclaimer": false,
+   "updateTime": 1794375444174
+  },
+  {
+   "symbol": "ETHUSDT",
+   "adjustedFundingRateCap": "0.00300",
+   "adjustedFundingRateFloor": "-0.00300",
+   "fundingIntervalHours": 8,
+   "disclaimer": true,
+   "updateTime": null
+  },
+  {
+   "symbol": "BTCUSDT",
+   "adjustedFundingRateCap": "0.00300",
+   "adjustedFundingRateFloor": "-0.00300",
+   "fundingIntervalHours": 8,
+   "disclaimer": true,
+   "updateTime": null
+  },
+  {
+   "symbol": "SOLUSDT",
+   "adjustedFundingRateCap": "0.00375",
+   "adjustedFundingRateFloor": "-0.00375",
+   "fundingIntervalHours": 8,
+   "disclaimer": true,
+   "updateTime": null
+  }
+ ]
+}

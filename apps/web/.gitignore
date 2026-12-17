@@ -1,0 +1,4 @@
+# Build outputs written by scripts/copy-wasm.ts and scripts/fetch-wasm-live.ts
+public/funding_math_wasm.wasm
+public/funding_math_wasm.wasm.sha256
+public/funding_math_wasm.wasm.download

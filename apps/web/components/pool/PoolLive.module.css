@@ -1,0 +1,509 @@
+/* The pool panel on a test network (design system §8): market tabs and the feed badge; the
+ * wallet's position first, then the pool's figures with cover against NAV; the form on the
+ * right; the disclosures small and last. */
+
+.page {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.tab {
+  composes: tab from "../ui/ds.module.css";
+  font: inherit;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tabWord {
+  margin-left: 0.3em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-areas:
+    "position form"
+    "pool form"
+    "disc form";
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+/* The wallet's position */
+
+.position {
+  grid-area: position;
+}
+
+.strip {
+  composes: strip from "../ui/ds.module.css";
+  margin: 0;
+}
+
+.cell {
+  composes: cell from "../ui/ds.module.css";
+}
+
+.cell dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.cell dd {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* A state in words where a figure would be: the sans, quieter. */
+.cell dd .words {
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.connectRow {
+  composes: panel from "../ui/ds.module.css";
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+/* The pool */
+
+.pool {
+  composes: panel from "../ui/ds.module.css";
+  grid-area: pool;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.poolHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+
+.read {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+
+.figures > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.figures dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.figures dd {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.figures .lead dd {
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--text-2);
+}
+
+.swatch[data-kind="buffer"] {
+  background: var(--text-3);
+  opacity: 0.6;
+}
+
+.gauge {
+  display: grid;
+  gap: 6px;
+}
+
+.gaugeTrack {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+/* The bars grow in on first paint and move when the pool's figures move. */
+.gaugeCover,
+.gaugeBuffer {
+  transition: width var(--dur-2) var(--ease);
+  animation: gaugeIn var(--dur-3) var(--ease) both;
+  transform-origin: left;
+}
+
+@keyframes gaugeIn {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.gaugeCover {
+  background: var(--text-2);
+}
+
+.gaugeBuffer {
+  background: var(--text-3);
+  opacity: 0.6;
+}
+
+.gaugeCaption {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.note {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: 8px 10px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-5);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.rules li::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--text-3);
+}
+
+.disc {
+  grid-area: disc;
+}
+
+/* The form */
+
+.formPanel {
+  composes: panel from "../ui/ds.module.css";
+  grid-area: form;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.formEmpty {
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+
+.mode {
+  composes: segmented from "../ui/ds.module.css";
+  position: relative;
+  isolation: isolate;
+}
+
+/* The selected action's thumb slides between the halves, as Trade's side picker. */
+.mode::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 3px);
+  border-radius: 3px;
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.mode:has(label:nth-child(2) input:checked)::before {
+  transform: translateX(calc(100% + 2px));
+}
+
+.mode label {
+  position: relative;
+  flex: 1 1 0;
+}
+
+.mode input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mode span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 3px;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  transition: color var(--dur) var(--ease);
+}
+
+.mode label:hover span {
+  color: var(--text);
+}
+
+.mode input:checked + span {
+  color: var(--text);
+}
+
+.mode input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.fieldLabel {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+}
+
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 4px 0;
+  font-size: var(--fs-13);
+}
+
+.rows dt {
+  color: var(--text-3);
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.help {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* Why Deposit is off for this wallet (invite-only), beside the button (design system §5). */
+.gate {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.submit {
+  composes: primary lg from "../ui/ds.module.css";
+  width: 100%;
+}
+
+.offerBtn {
+  composes: secondary sm from "../ui/ds.module.css";
+}
+
+.max {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+
+.max:hover {
+  color: var(--text);
+}
+
+.ok {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+/* Trade's "Pool shares" tab */
+
+.shares {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.shares .strip {
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.shares .cell {
+  flex: 0 1 auto;
+  padding: 0 var(--space-6) 0 0;
+  background: none;
+}
+
+.shares .cell dd {
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.sharesNote {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.sharesNote a {
+  color: var(--text);
+}
+
+@media (max-width: 1100px) {
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  /* One column: the connect prompt above already says it. */
+  .formPanel[data-empty] {
+    display: none;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "position"
+      "form"
+      "pool"
+      "disc";
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .tabWord {
+    display: none;
+  }
+
+  .tabs {
+    gap: var(--space-4);
+  }
+
+  .pool,
+  .formPanel {
+    padding: var(--space-3);
+  }
+
+  .cell dd {
+    font-size: var(--fs-14);
+    line-height: 20px;
+  }
+
+  .shares .cell {
+    flex: 1 1 40%;
+    padding: 0;
+  }
+
+  .shares .strip {
+    gap: var(--space-3);
+  }
+}
+
+@media (pointer: coarse) {
+  .tab {
+    height: 44px;
+  }
+
+  .mode span {
+    min-height: 44px;
+  }
+
+  .max {
+    min-height: 44px;
+  }
+}

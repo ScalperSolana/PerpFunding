@@ -1,0 +1,505 @@
+/* The positions table (Positions and Trade's account panel): a summary strip, one row per
+ * position with figures right-aligned and tabular, and an expandable detail in three groups.
+ * On phones each position is a card of two-column figures, accrued PnL and mark-to-market side
+ * by side (research/p6-redesign.md §4 "Mobile"). */
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Grid items default to their content's width: the table would widen the page on a phone. */
+.list > * {
+  min-width: 0;
+}
+
+.strip {
+  composes: strip from "../ui/ds.module.css";
+}
+
+.cell {
+  composes: cell from "../ui/ds.module.css";
+}
+
+.cellLabel {
+  composes: cellLabel from "../ui/ds.module.css";
+}
+
+.cellValue {
+  composes: cellValue from "../ui/ds.module.css";
+}
+
+.cellSub {
+  composes: cellSub from "../ui/ds.module.css";
+}
+
+.notice {
+  composes: notice from "../ui/ds.module.css";
+  font-size: var(--fs-12);
+}
+
+/* On the Positions page the table is its own panel; in Trade's account panel it is flat. */
+.tablePanel {
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.list[data-inline] .tablePanel {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.list[data-inline] .strip {
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.list[data-inline] .cell {
+  flex: 0 1 auto;
+  padding: 0 var(--space-6) 0 0;
+  background: none;
+}
+
+.empty {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Loading: two blocks where the rows will be, and the reason in words. */
+.loading {
+  display: grid;
+  gap: 10px;
+  padding: var(--space-2) 0;
+}
+
+.loading > span {
+  display: block;
+  height: 12px;
+}
+
+.loading p {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* Table */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0 10px;
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table thead th {
+  height: 32px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  font-weight: 500;
+}
+
+.table .text {
+  text-align: left;
+}
+
+.group + .group {
+  border-top: 1px solid var(--line);
+}
+
+.main td,
+.main th {
+  height: 52px;
+}
+
+.main:hover > * {
+  background: var(--surface-2);
+}
+
+.group[data-expanded] .main > * {
+  background: var(--surface-2);
+}
+
+.market {
+  font-weight: 600;
+}
+
+.sideCell {
+  display: table-cell;
+}
+
+.side {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.side::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--up);
+}
+
+.side[data-side="short"]::before {
+  background: var(--down);
+}
+
+.status {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: var(--fs-11);
+}
+
+.annual {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  line-height: 14px;
+}
+
+.na {
+  color: var(--text-3);
+}
+
+.actionsTd {
+  width: 1%;
+}
+
+.actionsCell {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.rowBtn {
+  composes: secondary sm from "../ui/ds.module.css";
+}
+
+.rowPrimary {
+  composes: primary sm from "../ui/ds.module.css";
+}
+
+.expand {
+  composes: ghost sm from "../ui/ds.module.css";
+  width: 32px;
+  padding: 0;
+}
+
+.expand svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.expand[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gaugeTrack {
+  position: relative;
+  width: 40px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.gaugeFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 2px;
+  background: var(--text-2);
+}
+
+.gaugeFill[data-level="mid"] {
+  background: var(--accent);
+}
+
+.gaugeFill[data-level="low"] {
+  background: var(--down);
+}
+
+/* Rows under a position: the worst-case offer, the last transaction, the details. */
+
+.sub td {
+  padding: 0 0 var(--space-3);
+  text-align: left;
+  white-space: normal;
+}
+
+.group[data-expanded] .sub td {
+  background: var(--surface-2);
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.offer p {
+  flex: 1 1 320px;
+}
+
+.offerBtn {
+  composes: secondary sm from "../ui/ds.module.css";
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+}
+
+.group3 {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.groupTitle {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+}
+
+.rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-13);
+}
+
+.rows dt {
+  color: var(--text-3);
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--text);
+  text-align: right;
+}
+
+.rows dd .annual {
+  display: block;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.note {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.margin {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.marginRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.marginRow > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--control);
+}
+
+.marginRow input {
+  width: 100%;
+}
+
+.marginBtn {
+  composes: secondary from "../ui/ds.module.css";
+  flex: none;
+}
+
+@media (max-width: 1100px) {
+  .detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones and narrow panels: each position is a card. */
+@media (max-width: 720px) {
+  .tablePanel {
+    padding: 0 var(--space-3);
+  }
+
+  .list[data-inline] .cell {
+    flex: 1 1 40%;
+    padding: 0;
+  }
+
+  .list[data-inline] .strip {
+    gap: var(--space-3);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td,
+  .table th {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr[hidden] {
+    display: none;
+  }
+
+  .table .main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-3) 0;
+  }
+
+  .table .main td,
+  .table .main th {
+    height: auto;
+    padding: 0;
+    text-align: left;
+  }
+
+  .main:hover > *,
+  .group[data-expanded] .main > * {
+    background: none;
+  }
+
+  .main > [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-3);
+    font-size: var(--fs-11);
+  }
+
+  .table .main > .market {
+    align-self: center;
+    font-size: var(--fs-14);
+  }
+
+  .table .main > .sideCell {
+    display: flex;
+    align-items: center;
+  }
+
+  .table .main > .actionsTd {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .table .sub td {
+    width: auto;
+  }
+
+  .marginRow {
+    flex-wrap: wrap;
+  }
+
+  .marginRow > div {
+    flex-basis: 100%;
+  }
+
+  .marginBtn {
+    flex: 1 1 0;
+  }
+
+  .actionsCell {
+    justify-content: stretch;
+  }
+
+  .actionsCell > button:first-child {
+    flex: 1;
+  }
+
+  .sub td {
+    padding: 0 0 var(--space-3);
+  }
+
+  .group[data-expanded] .sub td {
+    background: none;
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .expand {
+    width: 44px;
+  }
+}

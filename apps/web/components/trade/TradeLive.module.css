@@ -1,0 +1,1058 @@
+/* The trade terminal (design system §8 "Trade"): the market strip, the chart with the account
+ * panel under it, and the 360 px ticket on the right. On phones the ticket follows the strip. */
+
+.page {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Market strip */
+
+.strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 68px;
+  padding: 10px var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pick {
+  composes: segmented from "../ui/ds.module.css";
+  flex: none;
+}
+
+.pickItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.pickItem b {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pickItem span {
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.pickItem:hover {
+  color: var(--text);
+}
+
+.pickItem[aria-selected="true"] {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.stats {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+}
+
+.stats > div {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding: 0 var(--space-5);
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.stats > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.stats dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.stats dd {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The strip's key figure: the market's last applied print, a step larger. */
+.stats .keyStat dd {
+  font-size: var(--fs-20);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.stats .keyStat dd .annual {
+  letter-spacing: 0;
+}
+
+/* A figure that flashes when it changes (useFlash): room for the tint around the digits. */
+.flashBox {
+  margin: 0 -4px;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* The hour running out on the network's clock, under the countdown. */
+.stats dd.next {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.hourBar {
+  display: block;
+  width: 84px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.hourBar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 1s linear;
+}
+
+.annual {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.none {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.netChip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  cursor: help;
+}
+
+.netChip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+/* A market state (06 §6.5): one line across the content, neutral, with an amber edge. */
+.banner {
+  composes: notice from "../ui/ds.module.css";
+  color: var(--text);
+}
+
+/* Terminal */
+
+.terminal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-areas:
+    "chart ticket"
+    "account ticket"
+    "disc ticket";
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.chartPanel {
+  composes: panel from "../ui/ds.module.css";
+  grid-area: chart;
+  min-width: 0;
+}
+
+.accountPanel {
+  composes: panel from "../ui/ds.module.css";
+  grid-area: account;
+  min-width: 0;
+}
+
+.panelTabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.panelTabs[role="tablist"] {
+  justify-content: flex-start;
+  gap: var(--space-5);
+}
+
+.tabRow {
+  display: flex;
+  align-self: stretch;
+  gap: var(--space-5);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+/* The selected tab's accent rule grows from its centre. */
+.tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  border-radius: 1px 1px 0 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--text);
+}
+
+.tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.panelBody {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.panelBody > * {
+  min-width: 0;
+  animation: tabIn var(--dur-2) var(--ease);
+}
+
+@keyframes tabIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.disc {
+  grid-area: disc;
+  min-width: 0;
+}
+
+/* Prints tab */
+
+.prints {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.emptyChart {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+
+.statsLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.statsLine b {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+.statsLine > p {
+  margin-left: auto;
+}
+
+/* Curve tab */
+
+.curve {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.curveHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--space-3);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.curveTable {
+  composes: table from "../ui/ds.module.css";
+}
+
+.curveTable th,
+.curveTable td {
+  text-align: right;
+}
+
+.curveTable th:first-child,
+.curveTable td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.curveTable th:last-child,
+.curveTable td:last-child {
+  width: 1%;
+  padding-right: 0;
+}
+
+.curveTable td {
+  height: 48px;
+}
+
+.curveTable td .annual {
+  display: block;
+  line-height: 14px;
+}
+
+/* The ticket's expiry: an accent edge and the hover fill. */
+.curveTable tbody tr[data-selected] td {
+  background: var(--surface-2);
+}
+
+.curveTable tbody tr[data-selected] td:first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.curveTable thead th:first-child,
+.curveTable tbody tr td:first-child {
+  padding-left: var(--space-3);
+}
+
+.useBtn {
+  composes: secondary sm from "../ui/ds.module.css";
+}
+
+/* Account panel */
+
+.walletLine {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.walletLine b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.accEmpty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+
+.accEmpty p {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Ticket */
+
+.ticket {
+  composes: panel from "../ui/ds.module.css";
+  grid-area: ticket;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+}
+
+.ticketHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0;
+  padding: 0 var(--space-4);
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ticketTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ticketMarket {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-bottom: calc(var(--space-2) * -1);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.help {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.maxBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-11);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.maxBtn:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+/* Text that changes with a choice (the side's plain sentence) settles in. */
+.swap {
+  animation: tabIn var(--dur-2) var(--ease);
+}
+
+/* Side picker: a segmented control; the selected side's dot carries the colour. */
+.sides {
+  composes: segmented from "../ui/ds.module.css";
+  position: relative;
+  isolation: isolate;
+}
+
+/* The selected side's thumb slides between the two halves. */
+.sides::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 3px);
+  border-radius: 3px;
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.sides:has(label[data-side="short"] input:checked)::before {
+  transform: translateX(calc(100% + 2px));
+}
+
+.sides label {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sides input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sides span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  border-radius: 3px;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+/* The side's glyph: a triangle, up for Long and down for Short; only the selected one is in
+ * colour (design system §5 "Segmented"). */
+.sides span i {
+  width: 0;
+  height: 0;
+  border-right: 4.5px solid transparent;
+  border-left: 4.5px solid transparent;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.sides label[data-side="long"] span i {
+  border-bottom: 6px solid var(--text-3);
+}
+
+.sides label[data-side="short"] span i {
+  border-top: 6px solid var(--text-3);
+}
+
+.sides label:hover span {
+  color: var(--text);
+}
+
+.sides input:checked + span {
+  color: var(--text);
+}
+
+.sides label[data-side="long"] input:checked + span i {
+  border-bottom-color: var(--up);
+}
+
+.sides label[data-side="short"] input:checked + span i {
+  border-top-color: var(--down);
+}
+
+.sides input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.review {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.quote {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rate {
+  display: grid;
+  gap: 4px;
+}
+
+.bigWrap {
+  justify-self: start;
+  margin: 0 -6px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+}
+
+/* A new quote settles into place; the wrapper flashes in the direction it moved. */
+.big {
+  display: block;
+  font-size: var(--fs-28);
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.03em;
+}
+
+.rateSub {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+}
+
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 5px 0;
+  font-size: var(--fs-13);
+}
+
+.rows dt {
+  color: var(--text-3);
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
+
+.scen {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.scen caption {
+  padding-bottom: 4px;
+  color: var(--text-2);
+  font-weight: 500;
+  text-align: left;
+}
+
+.scen th {
+  padding: 3px 0;
+  color: var(--text-3);
+  font-weight: 400;
+  text-align: left;
+}
+
+.scen td {
+  padding: 3px 0;
+  color: var(--text-2);
+  text-align: right;
+}
+
+/* A bar per scenario around a centre line: right and blue for a gain, left and rose for a
+ * loss. Its length is the amount against the largest of the four. */
+.scen td.scenBar {
+  width: 72px;
+  padding: 0 12px;
+}
+
+.scenBar span {
+  position: relative;
+  display: block;
+  height: 6px;
+}
+
+.scenBar span::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.scenBar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-radius: 1px;
+  transition: width var(--dur-2) var(--ease);
+}
+
+.scenBar span[data-sign="up"] i {
+  background: var(--up);
+}
+
+.scenBar span[data-sign="down"] i {
+  right: 50%;
+  left: auto;
+  background: var(--down);
+}
+
+.callout {
+  padding: 8px 10px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  line-height: 1.5;
+}
+
+.callout strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.checks {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--down);
+  font-size: var(--fs-12);
+}
+
+.allPass {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.allPass svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* The summary above the main button: what leaves the wallet. */
+.pay {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.pay > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pay dt {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.pay dd {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.pay .payDetail dt,
+.pay .payDetail dd {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.gate {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.openBtn {
+  width: 100%;
+  height: var(--control-lg);
+  transition:
+    background-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.openBtn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Loading: the terminal's shape with blocks in place of the figures. */
+.skelStats {
+  display: flex;
+  flex: 1;
+  gap: var(--space-6);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.skelStats > span {
+  display: grid;
+  gap: 6px;
+}
+
+.skelChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 220px;
+  padding: 0 0 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.skelChart i {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: var(--skeleton);
+  animation: skelPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes skelPulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.skelNote {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.connect {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+/* Phone review bar */
+
+.sheet {
+  display: none;
+}
+
+.sheetSum {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.sheetMain {
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.sheetSub {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+@media (max-width: 1180px) {
+  .stats > div {
+    padding: 0 var(--space-4);
+  }
+
+  .stats > div:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .terminal {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "ticket"
+      "chart"
+      "account"
+      "disc";
+    grid-template-rows: none;
+  }
+
+  .strip {
+    position: relative;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .pick {
+    flex: 1 1 100%;
+  }
+
+  .pickItem {
+    flex: 1 1 0;
+  }
+
+  .stats {
+    display: grid;
+    flex: 1 1 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .stats > div,
+  .stats > div:first-child {
+    padding: 0;
+    border-left: 0;
+    white-space: normal;
+  }
+
+  .stats > div:nth-child(4) {
+    display: grid;
+  }
+
+  .netChip {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .terminal {
+    padding-bottom: 72px;
+  }
+
+  .sheet {
+    position: fixed;
+    inset: auto 0 var(--tabbar-h) 0;
+    z-index: 39;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 10px var(--space-3);
+    border-top: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.3);
+    transition:
+      transform 160ms var(--ease),
+      opacity 160ms var(--ease);
+  }
+
+  .sheet[data-hidden] {
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+
+  .sheet button {
+    flex: none;
+    min-width: 104px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ticket,
+  .panelBody {
+    padding: var(--space-3);
+  }
+
+  .stats .keyStat dd {
+    font-size: var(--fs-16);
+  }
+
+  .ticketHead {
+    margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) 0;
+    padding: 0 var(--space-3);
+  }
+
+  .skelStats > span:nth-child(n + 3) {
+    display: none;
+  }
+
+  .panelTabs {
+    padding: 0 var(--space-3);
+  }
+
+  .stats dd {
+    flex-wrap: wrap;
+    gap: 0 6px;
+  }
+
+  .walletLine {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .pickItem,
+  .sides span {
+    min-height: 44px;
+  }
+
+  /* The pill keeps its look; its hit area grows to 44 px. */
+  .maxBtn {
+    position: relative;
+  }
+
+  .maxBtn::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
+  }
+}

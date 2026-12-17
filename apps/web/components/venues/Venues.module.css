@@ -1,0 +1,971 @@
+/* Funding across venues (/app/venues): the Markets page's grammar (picker, summary strip, one
+ * table panel, the prints chart) for Phoenix against six other venues. Phones: each venue is a
+ * card, as the network table on Markets. */
+
+.dim {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* Market picker: the Curve picker's segmented style, with each market's widest gap. */
+
+.pickRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.picker {
+  composes: segmented from "../ui/ds.module.css";
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.pick {
+  display: grid;
+  gap: 0;
+  min-width: 132px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.pick:hover {
+  color: var(--text);
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.pickSymbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.pickDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.pickSub {
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  line-height: 15px;
+}
+
+.pickNote {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.pickNote:empty {
+  display: none;
+}
+
+/* Conditions: one quiet line with an accent edge (design system: never an amber box). */
+
+.notice {
+  composes: notice from "../ui/ds.module.css";
+  display: block;
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-13);
+}
+
+.notice strong {
+  color: var(--text);
+}
+
+/* Badges */
+
+.divBadge,
+.staleBadge,
+.idleBadge,
+.schedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  height: 18px;
+  padding: 0 7px;
+  font-size: var(--fs-11);
+  vertical-align: 1px;
+}
+
+.divBadge {
+  gap: 5px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.divBadge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.staleBadge {
+  margin: 0 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.idleBadge,
+.schedBadge {
+  margin-left: 6px;
+  border: 1px solid var(--line-strong);
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+/* A last-known interval: quieter than "unverified", the row is compared as usual. */
+.schedBadge {
+  border-style: dashed;
+  color: var(--text-3);
+}
+
+/* Summary strip (design system §8) */
+
+.strip {
+  composes: strip from "../ui/ds.module.css";
+  margin: 0 0 var(--space-3);
+}
+
+.strip > div {
+  display: grid;
+  flex: 1 1 160px;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--surface);
+}
+
+@media (max-width: 520px) {
+  .strip > div {
+    flex-basis: 40%;
+    padding: 10px 12px;
+  }
+
+  .strip > .cellLead {
+    flex-basis: 100%;
+  }
+}
+
+.strip > .cellLead {
+  flex-grow: 1.4;
+}
+
+.strip dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.strip dd {
+  margin: 0;
+}
+
+.lead {
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.unit {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  font-weight: 500;
+}
+
+.value {
+  color: var(--text);
+  font-size: var(--fs-16);
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.sub {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* Panels */
+
+.panel {
+  composes: panel from "../ui/ds.module.css";
+  min-width: 0;
+  margin-bottom: var(--space-3);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: 10px var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.panelHeadText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.panelTitle {
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+
+/* Lock this rate */
+
+.lock {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.lockBtn {
+  composes: primary from "../ui/ds.module.css";
+}
+
+.lockBtn svg {
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.lockBtn:hover svg {
+  transform: translateX(2px);
+}
+
+.lockSub {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  text-align: right;
+}
+
+/* The table: Markets' table style. */
+
+.tableWrap {
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0 var(--space-4);
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table thead th {
+  height: 36px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  font-weight: 500;
+}
+
+.table tbody th,
+.table tbody td {
+  height: 52px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover > * {
+  background: var(--surface-2);
+}
+
+.table .text {
+  text-align: left;
+}
+
+/* Phoenix, pinned first: the reference every gap is taken from. */
+.phoenixRow > * {
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+
+.phoenixRow > :first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.table tbody tr[data-diverges] > :first-child {
+  box-shadow: inset 2px 0 0 var(--accent-line);
+}
+
+.muted .venueName {
+  color: var(--text-2);
+}
+
+.venueName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ticker {
+  display: block;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  line-height: 15px;
+}
+
+.tag {
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.kind {
+  display: flex;
+  align-items: center;
+  column-gap: 0.3em;
+  justify-content: inherit;
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-11);
+  line-height: 15px;
+}
+
+.table td:not(.text) .kind {
+  justify-content: flex-end;
+}
+
+.cNative {
+  font-size: var(--fs-12);
+}
+
+/* Phones only: the column hints, which sit in the hidden table head there. */
+.phoneHints {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 8px var(--space-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.phoneHints > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.cNative > .num {
+  display: block;
+}
+
+.cRate,
+.cGap {
+  font-weight: 500;
+}
+
+.cGap > :first-child {
+  display: block;
+}
+
+.cOi sup {
+  margin-left: 1px;
+  color: var(--text-3);
+  font-size: 9px;
+}
+
+.age {
+  display: block;
+}
+
+.age[data-old] {
+  color: var(--warn);
+}
+
+/* Hint: a label's explanation in a popover. */
+
+.hint {
+  position: relative;
+  display: inline-flex;
+  vertical-align: -2px;
+}
+
+.hintButton {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+.hintButton:hover,
+.hintButton[aria-expanded="true"] {
+  color: var(--accent);
+}
+
+.hintPanel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: -8px;
+  width: min(300px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: var(--shadow);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+}
+
+.hintPanel[hidden] {
+  display: none;
+}
+
+/* Under the table: the two sign labels, then the notes. */
+
+.foot {
+  display: grid;
+  gap: var(--space-2);
+  padding: 12px var(--space-4) 14px;
+  border-top: 1px solid var(--line);
+}
+
+.signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-5);
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.notes {
+  display: grid;
+  gap: 4px;
+  max-width: 110ch;
+  margin: 0;
+  padding: 0;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  list-style: none;
+}
+
+.notes sup {
+  font-size: 9px;
+}
+
+.notes .idleBadge,
+.notes .schedBadge {
+  margin-left: 0;
+}
+
+/* Chart, and every rate now beside it */
+
+.chartGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+}
+
+.chartArea {
+  display: grid;
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.now {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border-left: 1px solid var(--line);
+}
+
+.nowHead {
+  display: grid;
+  gap: 2px;
+}
+
+.nowTitle {
+  color: var(--text);
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.nowList {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nowList li {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+}
+
+.nowList li[data-phoenix] {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.nowName {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+li[data-phoenix] .nowName {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nowTrack {
+  position: relative;
+  height: 10px;
+}
+
+.nowTrack::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 0;
+  width: 1px;
+  background: var(--chart-zero);
+}
+
+.nowList[data-neg] .nowTrack::before {
+  left: 50%;
+}
+
+.nowTrack i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  min-width: 1px;
+  border-radius: 0 2px 2px 0;
+  background: var(--up);
+  transform-origin: left center;
+  animation: grow var(--dur-3) var(--ease) both;
+}
+
+.nowTrack i[data-sign="down"] {
+  background: var(--down);
+}
+
+.nowList[data-neg] .nowTrack i[data-sign="up"],
+.nowList[data-neg] .nowTrack i[data-sign="zero"] {
+  left: 50%;
+}
+
+.nowList[data-neg] .nowTrack i[data-sign="down"] {
+  right: 50%;
+  left: auto;
+  border-radius: 2px 0 0 2px;
+  transform-origin: right center;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nowTrack i {
+    animation: none;
+  }
+}
+
+.nowValue {
+  font-size: var(--fs-12);
+  text-align: right;
+}
+
+/* Plain-language notes */
+
+.explain {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.explainPanel {
+  composes: panelPad from "../ui/ds.module.css";
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  line-height: 1.55;
+}
+
+.explainPanel strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.explainTitle {
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+/* Loading */
+
+.skelRows > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: 52px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel > .dim {
+  padding: var(--space-4);
+}
+
+@media (max-width: 1100px) {
+  .chartGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .now {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .explain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .panelHead,
+  .foot {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .chartArea,
+  .now {
+    padding: var(--space-3);
+  }
+
+  .pick {
+    flex: 1 1 40%;
+    min-width: 0;
+  }
+
+  .picker {
+    display: flex;
+    width: 100%;
+  }
+
+  .lock {
+    justify-items: start;
+    width: 100%;
+  }
+
+  .lockBtn {
+    width: 100%;
+  }
+
+  .lockSub {
+    text-align: left;
+  }
+}
+
+/* Phones: each venue is a card. The column heads stay for screen readers; each figure carries
+ * its own label. */
+@media (max-width: 640px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table caption {
+    display: block;
+  }
+
+  /* A dense card, about 100 px, as a wrapping row of cells: the name and the age; per hour,
+   * annual and the gap; then the venue's own rate, OI and basis on one small line (it wraps
+   * only when it must). */
+  .table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding: 8px var(--space-3) 9px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table tbody tr > * {
+    display: block;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table tbody tr > *,
+  .table tbody tr:hover > * {
+    background: none;
+  }
+
+  .phoenixRow {
+    background: color-mix(in srgb, var(--accent) 4%, transparent);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  .phoenixRow > :first-child,
+  .table tbody tr[data-diverges] > :first-child {
+    box-shadow: none;
+  }
+
+  .table tbody tr[data-diverges] {
+    box-shadow: inset 2px 0 0 var(--accent-line);
+  }
+
+  /* Line 1: name and ticker, the age on the right. */
+  .table .cVenue {
+    display: flex;
+    flex: 1 1 calc(100% - 90px);
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    order: 0;
+  }
+
+  .table .cAge {
+    flex: 0 0 auto;
+    order: 1;
+    text-align: right;
+  }
+
+  .table .cAge .kind {
+    display: none;
+  }
+
+  /* Line 2: three labelled figures. */
+  .table .cRate,
+  .table .cAnnual,
+  .table .cGap {
+    flex: 1 1 28%;
+    min-width: 0;
+  }
+
+  .table .cRate {
+    order: 2;
+  }
+
+  .table .cAnnual {
+    order: 3;
+  }
+
+  .table .cGap {
+    order: 4;
+  }
+
+  .table td:not(.text) .kind,
+  .kind {
+    justify-content: flex-start;
+  }
+
+  .table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-3);
+    font-family: var(--font-sans);
+    font-size: var(--fs-11);
+    font-weight: 500;
+    line-height: 14px;
+  }
+
+  .table td.cAge[data-label]::before,
+  .table td.cNative[data-label]::before {
+    display: none;
+  }
+
+  /* Line 3: small, with inline labels. */
+  .table .cNative,
+  .table .cOi,
+  .table .cBasis {
+    flex: 0 1 auto;
+    font-size: var(--fs-11);
+    line-height: 15px;
+  }
+
+  .table .cNative {
+    order: 5;
+    margin-right: auto;
+  }
+
+  .table .cOi {
+    order: 6;
+    white-space: nowrap;
+  }
+
+  .table .cBasis {
+    order: 7;
+    white-space: nowrap;
+  }
+
+  .table .cNative > .num,
+  .table .cNative .kind {
+    display: inline;
+  }
+
+  .table .cNative .kind::before {
+    content: " · ";
+  }
+
+  .table td.cOi[data-label]::before,
+  .table td.cBasis[data-label]::before {
+    display: inline;
+    margin-right: 4px;
+  }
+
+  /* A row with one note (not quoted, Drift): the name, then the note on the right. */
+  .table tbody tr.muted {
+    align-items: center;
+  }
+
+  .table tbody tr.muted .cVenue {
+    flex: 0 1 auto;
+  }
+
+  .table .cWide {
+    flex: 1 1 auto;
+    order: 2;
+    text-align: right;
+  }
+
+  /* Phoenix unreadable: the reason on its own line, CoinGecko's OI and basis kept. */
+  .table tbody tr.phoenixRow[data-error] .cWide {
+    flex-basis: 100%;
+    text-align: left;
+  }
+
+  .phoneHints {
+    display: flex;
+  }
+
+  .hintPanel {
+    right: auto;
+    left: -140px;
+  }
+
+  /* The panel spans the hint line, not the small icon, so it stays on screen. */
+  .phoneHints {
+    position: relative;
+  }
+
+  .phoneHints .hint {
+    position: static;
+  }
+
+  .phoneHints .hintPanel {
+    top: calc(100% - 2px);
+    right: var(--space-3);
+    left: var(--space-3);
+    width: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .pick {
+    min-height: 44px;
+  }
+
+  .hintButton {
+    width: 28px;
+    height: 28px;
+    margin: -6px;
+  }
+}

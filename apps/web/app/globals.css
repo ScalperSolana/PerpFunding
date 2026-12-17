@@ -1,0 +1,368 @@
+/*
+ * PerpFunding design tokens: lime on cool graphite (roadmap D6, changed by the founders
+ * 2026-12-11). A sibling of Opstra's system (one brand at launch, roadmap D3): the same cool
+ * neutrals and type, its own accent. The system is described in
+ * docs/spec/research/p6-design-system.md; change both together.
+ *
+ * Dark is primary; light is the same system re-stepped. Lime is the brand and the fixed rate;
+ * it is never used for up or down. Up and down (a rate's or a PnL's sign) are a blue and a rose
+ * that stay apart for the common colour-vision deficiencies, always paired with a sign or a
+ * glyph, never colour alone.
+ *
+ * Contrast (WCAG 2.1, 2026-12-11): every text colour is 4.5:1 or more on all four surfaces in
+ * both themes; the lowest are text-3 on surface-3, 5.08 dark and 4.99 light. Field borders 3:1
+ * or more. Dark ink on the lime fill 15.5.
+ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b0d10;
+  --surface: #101318;
+  --surface-2: #161a20;
+  --surface-3: #1c2129;
+  --line: #1c2028;
+  --line-strong: #2a303a;
+  /* Border of text fields and selects: 3:1 or more against the surfaces (WCAG 1.4.11). */
+  --field-line: #6b727c;
+
+  --text: #e8eaed;
+  --text-2: #a3aab4;
+  --text-3: #8a919b;
+
+  --accent: #d4f26a;
+  --accent-hover: #e2f98f;
+  --accent-ink: #0b0d10;
+  --accent-soft: rgb(212 242 106 / 0.09);
+  --accent-line: rgb(212 242 106 / 0.34);
+
+  --up: #3a9de8;
+  --down: #e8507c;
+  --up-soft: rgb(58 157 232 / 0.13);
+  --down-soft: rgb(232 80 124 / 0.13);
+  --warn: #f2b84b;
+  --warn-soft: rgb(242 184 75 / 0.1);
+
+  --info: #8fb8d8;
+  --chart-grid: #181c23;
+  --chart-zero: #444b56;
+
+  --hair: rgb(232 234 237 / 0.08);
+  --glow: rgb(212 242 106 / 0.075);
+  --shadow: 0 24px 48px -12px rgb(0 0 0 / 0.6), 0 0 0 1px var(--line-strong);
+  --skeleton: #181c23;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eff1f4;
+  --surface-3: #e6e9ee;
+  --line: #e3e6eb;
+  --line-strong: #cfd4db;
+  --field-line: #7d8490;
+
+  --text: #0e1116;
+  --text-2: #495260;
+  --text-3: #5a6371;
+
+  --accent: #4c6500;
+  --accent-hover: #3d5200;
+  --accent-ink: #0b0d10;
+  --accent-soft: rgb(160 205 30 / 0.16);
+  --accent-line: rgb(76 101 0 / 0.3);
+
+  --up: #1b64a5;
+  --down: #b02a55;
+  --up-soft: rgb(27 100 165 / 0.09);
+  --down-soft: rgb(176 42 85 / 0.09);
+  --warn: #8a5a00;
+  --warn-soft: rgb(240 170 48 / 0.14);
+
+  --info: #2f5f86;
+  --chart-grid: #eceef2;
+  --chart-zero: #a2a8b2;
+
+  --hair: rgb(14 17 22 / 0.07);
+  --glow: rgb(160 205 30 / 0.16);
+  --shadow: 0 24px 48px -16px rgb(14 17 22 / 0.18), 0 0 0 1px var(--line-strong);
+  --skeleton: #e9ecf0;
+}
+
+:root {
+  /* Fill for primary buttons: lime in both themes, dark ink on it (15.5:1). */
+  --accent-fill: #d4f26a;
+  --accent-fill-hover: #e2f98f;
+
+  /* Schibsted Grotesk and JetBrains Mono, self-hosted by next/font (app/layout.tsx), as Opstra.
+     Figures use the mono: every digit the same width, so columns and live numbers never jump. */
+  --font-sans:
+    var(--font-grotesk), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    var(--font-jbmono), ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Type scale (design system §3). The older names map onto it. */
+  --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-28: 1.75rem;
+  --text-xs: var(--fs-12);
+  --text-sm: var(--fs-13);
+  --text-md: var(--fs-14);
+  --text-lg: var(--fs-16);
+  --text-xl: var(--fs-20);
+  --text-2xl: var(--fs-28);
+  --text-3xl: 2.75rem;
+
+  --control-sm: 32px;
+  --control: 36px;
+  --control-lg: 44px;
+  --field-h: 40px;
+
+  /* Motion: one easing (a quick start, a long settle) and three durations. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 140ms;
+  --dur-2: 320ms;
+  --dur-3: 900ms;
+
+  --topbar-h: 52px;
+  --tabbar-h: 56px;
+  --strip-h: 28px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+/* Schibsted Grotesk is set wide for text sizes: on dense screens a touch of negative tracking
+ * keeps the app's 12 to 14 px labels and body compact. Not at 1x: there the glyph advances snap
+ * to whole pixels and the word spaces collapse ("Printat", "youpay"). Headings and the landing's
+ * display type set their own. */
+@media (min-resolution: 1.5dppx) {
+  body {
+    letter-spacing: -0.008em;
+  }
+}
+
+/* Figures: the mono, so every digit has the same width. Slightly smaller to sit with the sans. */
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.num .num {
+  font-size: 1em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.up {
+  color: var(--up);
+}
+.down {
+  color: var(--down);
+}
+.muted {
+  color: var(--text-2);
+}
+.faint {
+  color: var(--text-3);
+}
+
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The network stopped answering (ConnectionBanner): everything below the banner and the status
+ * strip are the last figures read, greyed out, sentences included (review 2, R2-L5). */
+main[data-stale] > :not([role="alert"]):not([role="status"]),
+body[data-stale] footer[aria-label="Status"] {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* A figure being read: a block in its place, never a spinner over numbers (design system §1). */
+.skeleton {
+  display: inline-block;
+  min-width: 4ch;
+  height: 0.9em;
+  border-radius: 3px;
+  background: var(--skeleton);
+  vertical-align: -0.1em;
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---- Motion (design system §7) ----
+ * Scroll reveals: an element marked data-reveal fades and rises into place the first time it
+ * enters the viewport, staggered by its --i. The hidden state applies only under html[data-motion],
+ * which components/motion/Reveal sets after marking what is already in view, so without JavaScript
+ * or with reduced motion nothing is ever hidden. */
+html[data-motion] [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+html[data-motion] [data-reveal] {
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* A figure that changed: a brief tint in the direction it moved. */
+@keyframes flash-up {
+  from {
+    background: var(--up-soft);
+  }
+}
+
+@keyframes flash-down {
+  from {
+    background: var(--down-soft);
+  }
+}
+
+.flash-up,
+.flash-down {
+  border-radius: 3px;
+  animation: flash-up 1.1s var(--ease);
+}
+
+.flash-down {
+  animation-name: flash-down;
+}
+
+/* A live dot: one soft ring every two seconds. */
+@keyframes live-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live-ring 2s var(--ease) infinite;
+}

@@ -1,0 +1,30 @@
+{
+ "recordedAt": "2026-12-11T19:45:38Z",
+ "url": "https://my.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
+ "note": "Raw body, unchanged. www.okx.com did not answer from the recording machine; my.okx.com did.",
+ "body": {
+  "code": "0",
+  "data": [
+   {
+    "formulaType": "withRate",
+    "fundingRate": "-0.0000359768483222",
+    "fundingTime": "1797033600000",
+    "impactValue": "20000.0000000000000000",
+    "instId": "BTC-USDT-SWAP",
+    "instType": "SWAP",
+    "interestRate": "0.0001000000000000",
+    "maxFundingRate": "0.00375",
+    "method": "current_period",
+    "minFundingRate": "-0.00375",
+    "nextFundingRate": "",
+    "nextFundingTime": "1797062400000",
+    "premium": "-0.0004093713898693",
+    "prevFundingTime": "1797004800000",
+    "settFundingRate": "-0.0000011119976425",
+    "settState": "settled",
+    "ts": "1797017956856"
+   }
+  ],
+  "msg": ""
+ }
+}

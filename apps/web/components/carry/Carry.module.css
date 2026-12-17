@@ -1,0 +1,340 @@
+/* Fixed carry (06 §6.5, Q144): the market picker; the inputs and the locked result beside the
+ * three legs; the 7-day comparison, the risks and the disclosures below. */
+
+.dim {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.unit {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  font-weight: 500;
+}
+
+/* Market picker */
+
+.pickRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.picker {
+  composes: segmented from "../ui/ds.module.css";
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.pick {
+  display: grid;
+  gap: 0;
+  min-width: 112px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pick b {
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.pick span {
+  color: var(--text-3);
+  font-size: var(--fs-11);
+}
+
+.pick:hover {
+  color: var(--text);
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.netChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  font-weight: 600;
+}
+
+.netChip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+/* Layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  margin-bottom: var(--space-3);
+}
+
+.panel {
+  composes: panel from "../ui/ds.module.css";
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-bottom: var(--space-3);
+  padding: var(--space-4);
+}
+
+.layout > .panel {
+  margin-bottom: 0;
+}
+
+.panelTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.help {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.inputWrap {
+  composes: inputWrap from "../trading/Trading.module.css";
+}
+
+.select {
+  composes: select from "../trading/Trading.module.css";
+}
+
+/* The locked result */
+
+.result {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.resultLabel {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.resultRate {
+  font-size: var(--fs-28);
+  font-weight: 600;
+  line-height: 36px;
+}
+
+.resultSub {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.resultRows,
+.legRows {
+  display: grid;
+  gap: 6px;
+  margin: var(--space-2) 0 0;
+}
+
+.resultRows > div,
+.legRows > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--space-3);
+  font-size: var(--fs-13);
+}
+
+.resultRows dt,
+.legRows dt {
+  color: var(--text-3);
+}
+
+.resultRows dd,
+.legRows dd {
+  margin: 0;
+  text-align: right;
+}
+
+.total {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.warn {
+  color: var(--text);
+  font-size: var(--fs-12);
+}
+
+/* The action, as "Lock this rate" on the venues page */
+
+.lock {
+  display: grid;
+  gap: 4px;
+}
+
+.lockBtn {
+  composes: primary from "../ui/ds.module.css";
+  justify-content: center;
+  width: 100%;
+}
+
+.lockSub {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* The three legs */
+
+.legs12 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.legBtn {
+  composes: secondary from "../ui/ds.module.css";
+  justify-self: start;
+  text-decoration: none;
+}
+
+.leg {
+  composes: panel from "../ui/ds.module.css";
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.legTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.legNo {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.legText {
+  max-width: 70ch;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+/* The 7-day comparison */
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.compare > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.compare dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.compare dd {
+  margin: 0;
+  font-size: var(--fs-14);
+}
+
+.compare dd.dim {
+  font-size: var(--fs-12);
+}
+
+.risks {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 90ch;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.risks strong {
+  color: var(--text);
+}
+
+@media (max-width: 1000px) {
+  .layout,
+  .legs12 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .picker {
+    display: flex;
+    width: 100%;
+  }
+
+  .pick {
+    flex: 1 1 30%;
+    min-width: 0;
+  }
+
+  .netChip {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,259 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+}
+
+.skip:focus {
+  left: 8px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--topbar-h);
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.brand {
+  display: inline-flex;
+  flex: none;
+}
+
+.mobileMark {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+  min-width: 0;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+/* The current destination's accent rule, grown from its centre on arrival. */
+.navItem::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px -1px;
+  height: 2px;
+  border-radius: 1px 1px 0 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.navItem:hover {
+  color: var(--text);
+}
+
+.navItem[aria-current="page"] {
+  color: var(--text);
+}
+
+.navItem[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.navItem:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-sm);
+}
+
+.topActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) var(--space-7);
+}
+
+/* A screen settling in after a navigation (app/app/template.tsx). */
+.route {
+  min-width: 0;
+  animation: routeIn var(--dur-2) var(--ease);
+}
+
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Phones pin bars inside a screen (Trade's review bar): a transform would carry them along. */
+@keyframes routeFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .route {
+    animation-name: routeFade;
+  }
+}
+
+.tabbar,
+.moreSheet {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .brand,
+  .nav {
+    display: none;
+  }
+
+  .mobileMark {
+    display: inline-flex;
+  }
+
+  .topbar {
+    gap: 10px;
+    padding: 0 var(--space-3);
+  }
+
+  .content {
+    padding: var(--space-3) var(--space-3) calc(var(--tabbar-h) + var(--space-5));
+  }
+
+  .tabbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    background: none;
+    color: var(--text-3);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .tab {
+    position: relative;
+    transition: color var(--dur) var(--ease);
+  }
+
+  .tab::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    width: 24px;
+    height: 2px;
+    margin-left: -12px;
+    border-radius: 0 0 2px 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform var(--dur-2) var(--ease);
+  }
+
+  .tab[aria-current="page"]::before,
+  .tab[data-active]::before {
+    transform: scaleX(1);
+  }
+
+  .tab[aria-current="page"],
+  .tab[data-active] {
+    color: var(--text);
+  }
+
+  .tab[aria-current="page"] svg,
+  .tab[data-active] svg {
+    color: var(--accent);
+  }
+
+  .moreSheet {
+    position: fixed;
+    right: var(--space-3);
+    bottom: calc(var(--tabbar-h) + 8px);
+    z-index: 45;
+    display: grid;
+    min-width: 200px;
+    padding: 6px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+    transform-origin: bottom right;
+    animation: sheetIn var(--dur-2) var(--ease);
+  }
+
+  @keyframes sheetIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+
+  .moreItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .moreItem[aria-current="page"] {
+    color: var(--text);
+    background: var(--surface-3);
+  }
+}

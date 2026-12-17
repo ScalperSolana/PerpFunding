@@ -1,0 +1,18 @@
+Copyright (c) 2026 ScalperSolana (the PerpFunding founders). All rights reserved.
+
+This repository is published only so that the judges of the CoinGecko x Superteam
+"Long Tail" hackathon, and other visitors, can read the source code.
+
+No licence is granted. You may view this code on GitHub. You may not copy, modify,
+merge, publish, distribute, sublicense, sell, deploy, or use it (in whole or in part)
+to build another product or service, without written permission from ScalperSolana
+(the PerpFunding founders).
+
+Parts of this repository come from third parties under their own licences; those
+parts keep their licences (see NOTICE). Nothing here limits the rights those
+licences give.
+
+THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. It runs on test networks
+with test tokens; it is not audited and is not financial advice.
+
+Contact: open an issue on this repository.

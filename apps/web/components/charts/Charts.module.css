@@ -1,0 +1,368 @@
+/*
+ * Large charts (Markets, Curve). Series colours for Long and Short are chart-local and validated
+ * as a pair against the raised surface (lightness band, chroma, CVD ΔE ≥ 11, contrast ≥ 3:1):
+ * dark #d9862a / #2fae9c, light #9a5204 / #008a74. Marker shape and the legend carry identity too.
+ */
+.figure {
+  --series-long: #d9862a;
+  --series-short: #2fae9c;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+:global([data-theme="light"]) .figure {
+  --series-long: #9a5204;
+  --series-short: #008a74;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* The crosshair's readout: the hour, the print with its simple annual, and "capped". */
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-height: 24px;
+  flex: 1 1 320px;
+  min-width: 0;
+  font-size: var(--fs-13);
+  color: var(--text);
+}
+
+.readoutTime {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.readoutRate {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.readoutDim {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.readout[data-idle] .readoutRate {
+  font-weight: 500;
+}
+
+.flag {
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.toggle {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.toggle:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+@media (pointer: coarse) {
+  .toggle {
+    min-height: 44px;
+  }
+}
+
+.toggle[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.plot {
+  position: relative;
+  min-width: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+  border-radius: var(--radius-sm);
+}
+
+.plot svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.tick {
+  stroke: var(--chart-zero);
+  stroke-width: 1;
+}
+
+.zero {
+  stroke: var(--chart-zero);
+  stroke-width: 1;
+}
+
+.yLabel,
+.xLabel,
+.xTitle,
+.capLabel {
+  fill: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.yLabel {
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+
+.xLabel,
+.xTitle {
+  text-anchor: middle;
+}
+
+.capLabel {
+  fill: var(--text-2);
+  text-anchor: end;
+}
+
+.capBand {
+  fill: var(--accent-soft);
+  opacity: 0.45;
+}
+
+.capLine {
+  stroke: var(--text-3);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+
+/* Bars: blue above zero, rose below; the rest dim while one is read. */
+.bar {
+  fill: var(--up);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.bar[data-sign="down"] {
+  fill: var(--down);
+}
+
+.bar[data-sign="zero"] {
+  fill: var(--text-3);
+}
+
+.bar[data-dim] {
+  opacity: 0.45;
+}
+
+.hoverBand {
+  fill: var(--surface-2);
+}
+
+.fixedLine {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.refLine {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.cross {
+  stroke: var(--text-3);
+  stroke-width: 1;
+}
+
+.anchorLine {
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+}
+
+.longLine,
+.shortLine {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.longLine {
+  stroke: var(--series-long);
+}
+
+.shortLine {
+  stroke: var(--series-short);
+}
+
+.longMark {
+  fill: var(--series-long);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.shortMark {
+  fill: var(--series-short);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.trailMark {
+  fill: var(--surface);
+  stroke: var(--text-2);
+  stroke-width: 1.5;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.caption > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.caption i {
+  display: inline-block;
+  flex: none;
+}
+
+.keyBars {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--up) 50%, var(--down) 50%);
+}
+
+.keyFixed {
+  width: 16px;
+  border-top: 1.5px solid var(--accent);
+}
+
+.keyRef {
+  width: 16px;
+  border-top: 1.5px dashed var(--text-2);
+}
+
+.keyLong {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--series-long);
+}
+
+.keyShort {
+  width: 7px;
+  height: 7px;
+  background: var(--series-short);
+}
+
+.keyAnchor {
+  width: 16px;
+  border-top: 1.5px dotted var(--text-2);
+}
+
+.keyTrail {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--text-2);
+  transform: rotate(45deg);
+}
+
+.empty {
+  padding: var(--space-5) 0;
+  font-size: var(--fs-13);
+  color: var(--text-3);
+}
+
+.tableWrap {
+  max-height: 340px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.table tbody th {
+  font-weight: 400;
+  font-size: var(--fs-12);
+  color: var(--text-2);
+}
+
+@media (max-width: 640px) {
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    display: none;
+  }
+  .table th,
+  .table td {
+    padding: 6px;
+    font-size: var(--text-xs);
+  }
+  .table tbody th {
+    white-space: normal;
+  }
+}

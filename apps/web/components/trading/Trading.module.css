@@ -1,0 +1,555 @@
+/* Shared layout of the trading screens: Trade, Hedge, Positions and Pool. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Hedge results: space held from the first paint of a deep link and kept once the result is in,
+   so the Caveats and Disclosures below start out of view and never move into it. An error, which
+   is one line, releases it. */
+.results {
+  align-content: start;
+  min-height: 70svh;
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* A wide table inside scrolls in its own wrapper instead of widening the panel. */
+.panel > * {
+  min-width: 0;
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.panelTitle {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.smallTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.faint {
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+/* Fields */
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.label {
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.help {
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--field-h);
+  padding: 0 12px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.grow {
+  flex: 1 1 280px;
+}
+
+/* An address field (Hedge): the address is mono, its placeholder sentence is not. */
+.inputWrap input.address {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  letter-spacing: 0;
+}
+
+.inputWrap input.address::placeholder {
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.inputWrap input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+
+.inputWrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* An amount field holds a figure: the mono, as every figure (design system §3). */
+.inputWrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  outline: none;
+}
+
+.unit {
+  margin-left: 8px;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.invalid {
+  border-color: var(--down);
+}
+
+.error {
+  font-size: var(--fs-12);
+  color: var(--down);
+}
+
+.select {
+  width: 100%;
+  height: var(--field-h);
+  padding: 0 10px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.segmented label {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 3px;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.segmented label:hover span {
+  color: var(--text);
+}
+
+.segmented input:checked + span {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Figures */
+
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.big {
+  font-size: var(--fs-28);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.annual {
+  display: grid;
+  justify-items: end;
+  padding: 0;
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+.annual strong {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-14);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tagPlain {
+  composes: tag;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text-2);
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+}
+
+.rows > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--space-3);
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows > div:first-child {
+  border-top: 0;
+}
+
+.rows dt {
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+
+.rows dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-13);
+  font-weight: 500;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.table caption {
+  text-align: left;
+  padding-bottom: 6px;
+  color: var(--text-2);
+}
+
+.table th,
+.table td {
+  padding: 8px 6px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table thead th {
+  border-top: 0;
+  font-size: var(--fs-11);
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.tableWrap {
+  /* Positioned, so absolutely positioned descendants (visually hidden labels) are clipped by the
+   * scroller instead of widening a phone's page. */
+  position: relative;
+  overflow-x: auto;
+}
+
+.callout {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.callout strong {
+  color: var(--text);
+}
+
+.plain {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  max-width: 75ch;
+}
+
+ul.plain,
+ol.plain {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.plain p strong {
+  color: var(--text);
+}
+
+/* Buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-lg);
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.primary {
+  border: 1px solid transparent;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-fill-hover);
+}
+
+.secondary {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--field-line);
+  background: var(--surface-3);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  border-color: transparent;
+  background: var(--surface-3);
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+/* Disclosures: the four rules of 01 §1.1, word for word, set small and last (design system
+ * §1.4). Two columns where there is room. */
+
+.disclosures {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  line-height: 1.55;
+}
+
+.disclosuresTitle {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.disclosures ol {
+  display: grid;
+  gap: 6px var(--space-6);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.disclosures strong {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+@media (min-width: 1000px) {
+  .disclosures ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+}
+
+/* Column layouts without numbers (Positions, Pool) */
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.columns > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.columns dt {
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.columns dd {
+  margin: 0;
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+.after {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-12);
+  color: var(--text-3);
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: var(--space-3);
+  }
+
+  .fieldRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .big {
+    font-size: var(--text-xl);
+  }
+}

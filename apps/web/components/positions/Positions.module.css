@@ -1,0 +1,40 @@
+/* Positions before launch: the empty state, then what a position will show, as a list. */
+
+.emptyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.addr {
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: var(--fs-11);
+}
+
+.explain {
+  composes: panelPad from "../ui/ds.module.css";
+  display: grid;
+  gap: var(--space-3);
+}
+
+.explainHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.explainTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.explainSub {
+  margin-top: var(--space-3);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}

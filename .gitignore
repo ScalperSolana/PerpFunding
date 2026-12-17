@@ -1,0 +1,40 @@
+# Secrets & keys
+.env
+.env.*
+!.env.example
+*-keypair.json
+keypair*.json
+id.json
+keys/
+*.pem
+
+# Rust / Solana
+target/
+test-ledger/
+.anchor/
+**/*.rs.bk
+
+# Node
+node_modules/
+.pnpm-store/
+dist/
+build/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Local caches & tooling
+.cache/
+.turbo/
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Third-party reference material (never committed)
+references/
+
+# Python
+__pycache__/

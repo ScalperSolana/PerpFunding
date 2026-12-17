@@ -1,0 +1,676 @@
+/* Markets (and the shared pieces Curve takes from it): one table style for the network's
+ * markets and Phoenix's, one detail panel per market with a stat strip and the prints chart. */
+
+/* Section heads */
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-3);
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.sectionTitle {
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+
+.sectionSub {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.source {
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.note {
+  margin-top: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.error {
+  padding: var(--space-4);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.dim {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.small {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.after {
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+
+.footnote {
+  max-width: 90ch;
+  margin-top: var(--space-4);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* Tables: the network's markets and Phoenix's, one style. */
+
+.livePanel {
+  composes: panel from "../ui/ds.module.css";
+  min-width: 0;
+}
+
+.tablePanel {
+  composes: panel from "../ui/ds.module.css";
+  min-width: 0;
+}
+
+.tableHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-3);
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.tableTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.tableNote {
+  padding: var(--space-4);
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+
+/* The API's condition (indexer behind, unavailable): one quiet line with an accent edge. */
+.apiNote {
+  composes: notice from "../ui/ds.module.css";
+  margin: var(--space-3) var(--space-4) var(--space-2);
+  font-size: var(--fs-12);
+}
+
+.tableFoot {
+  padding: 10px var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.tableWrap {
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0 var(--space-4);
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table thead th {
+  height: 36px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  font-weight: 500;
+}
+
+.table tbody th,
+.table tbody td {
+  height: 52px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover > * {
+  background: var(--surface-2);
+}
+
+.table .text {
+  text-align: left;
+}
+
+.table tbody tr[data-selected] > * {
+  background: var(--surface-2);
+}
+
+.table tbody tr[data-selected] > :first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.tablePanel .table tbody tr {
+  cursor: pointer;
+}
+
+.symbol {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.name {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.annual {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  line-height: 14px;
+}
+
+.rowPick {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.go {
+  width: 1%;
+}
+
+.goBtn {
+  composes: secondary sm from "../ui/ds.module.css";
+}
+
+/* Market detail */
+
+.detail {
+  composes: panel from "../ui/ds.module.css";
+  margin-top: var(--space-3);
+  min-width: 0;
+}
+
+.detailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.detailTitle {
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+
+.detailSub {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  font-weight: 400;
+}
+
+/* One stat strip for the last print, the three means and the two boundaries. */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.strip > div {
+  display: grid;
+  flex: 1 1 150px;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px var(--space-4);
+  border-left: 1px solid var(--line);
+}
+
+.strip > div:first-child {
+  flex-grow: 1.3;
+  border-left: 0;
+}
+
+.strip dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.strip dd {
+  margin: 0;
+  font-size: var(--fs-14);
+  font-weight: 500;
+}
+
+.strip .lead {
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.strip .sub {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+
+.chartArea {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.detailFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--space-4);
+  padding: 10px var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+/* Range picker (24 h, 7 d, 30 d) and Curve's preset sizes */
+
+.segmented {
+  composes: segmented from "../ui/ds.module.css";
+  display: inline-flex;
+}
+
+.segmented button {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented button:hover {
+  color: var(--text);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* Market picker (Curve) */
+
+.picker {
+  composes: segmented from "../ui/ds.module.css";
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.pick {
+  display: grid;
+  gap: 0;
+  min-width: 112px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pick:hover {
+  color: var(--text);
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.pickSymbol {
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.pickRate {
+  color: var(--text-3);
+  font-size: var(--fs-11);
+}
+
+/* Print statistics under the chart */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.stats dt,
+.facts dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.stats dd,
+.facts dd {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin: 2px 0 0;
+  font-size: var(--fs-13);
+}
+
+/* Lower panels */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  margin-top: var(--space-3);
+}
+
+.split > :only-child {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  composes: panelPad from "../ui/ds.module.css";
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.panelTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.mid {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.expiries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expiries li {
+  display: grid;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.expDate {
+  font-size: var(--fs-13);
+  font-weight: 500;
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .wide {
+    display: none;
+  }
+
+  .table th,
+  .table td {
+    padding: 0 6px;
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: var(--space-3);
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: var(--space-3);
+  }
+
+  .goBtn {
+    padding: 0 8px;
+  }
+
+  .strip > div {
+    flex-basis: 40%;
+    padding: 10px var(--space-3);
+  }
+
+  .strip > div:first-child {
+    flex-basis: 100%;
+  }
+
+  .strip > div:nth-child(even) {
+    border-left: 0;
+  }
+
+  .strip > div:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chartArea {
+    padding: var(--space-3);
+  }
+
+  .detailHead,
+  .detailFoot,
+  .tableFoot,
+  .tableHead {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .pick {
+    min-width: 0;
+    flex: 1 1 40%;
+  }
+
+  .apiNote {
+    margin: var(--space-3) var(--space-3) var(--space-2);
+  }
+}
+
+@media (pointer: coarse) {
+  .segmented button,
+  .pick {
+    min-height: 44px;
+  }
+
+  .rowPick {
+    min-height: 44px;
+  }
+}
+
+/* Live table: the market's name picks the history shown under the table (task 10). */
+.symbolBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.symbolBtn[aria-pressed="true"] .symbol {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.symbolBtn:hover .symbol {
+  color: var(--accent);
+}
+
+.liveHistory {
+  padding: var(--space-3) var(--space-4) 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Loading: blocks where the figures will be (design system §1 rule 5). */
+.skelCell {
+  display: inline-grid;
+  justify-items: end;
+  gap: 5px;
+}
+
+.skelTable > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  height: 52px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Phones: each network market is a card, not a table row cut off at the screen's edge. The
+ * column heads stay for screen readers; each figure carries its own label. */
+@media (max-width: 560px) {
+  .livePanel .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .livePanel .table,
+  .livePanel .table tbody {
+    display: block;
+  }
+
+  .livePanel .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "sym feed go"
+      "last mean mean";
+    gap: 10px var(--space-3);
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .livePanel .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .livePanel .table tbody tr > * {
+    display: block;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .livePanel .table tbody tr > .wide {
+    display: none;
+  }
+
+  .livePanel .cSym {
+    grid-area: sym;
+    align-self: center;
+  }
+
+  .livePanel .cFeed {
+    grid-area: feed;
+    align-self: center;
+  }
+
+  .livePanel .cGo {
+    grid-area: go;
+    width: auto;
+  }
+
+  .livePanel .cLast {
+    grid-area: last;
+    text-align: left;
+  }
+
+  .livePanel .cMean {
+    grid-area: mean;
+    text-align: left;
+  }
+
+  .livePanel .cLast::before,
+  .livePanel .cMean::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-3);
+    font-size: var(--fs-11);
+    font-weight: 500;
+  }
+
+  .livePanel .cMean .skelCell {
+    justify-items: start;
+  }
+}

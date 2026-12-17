@@ -1,0 +1,10 @@
+references/
+**/.cache/
+**/vectors/
+**/results/
+docs/
+pnpm-lock.yaml
+**/fixtures/
+# These Markdown files keep the compact table style of docs/ (Prettier would rewrite them)
+README.md
+packages/feed-client/PRIVATE.md

@@ -1,0 +1,159 @@
+/* The test network's wallet page: balances with the faucet, and the browser's test wallet. */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.panel {
+  composes: panel from "../ui/ds.module.css";
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.title {
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+
+.net {
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.connect {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.address {
+  min-width: 0;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  word-break: break-all;
+}
+
+/* Two balances side by side, large, divided by a hairline. */
+.rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) 0;
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.rows > div {
+  display: grid;
+  flex: 1 1 160px;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 var(--space-4);
+  border-left: 1px solid var(--line);
+}
+
+.rows > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.rows dt {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A balance that does not exist yet: words, not a figure. */
+.none {
+  color: var(--text-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.faucet {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.primary {
+  composes: primary lg from "../ui/ds.module.css";
+}
+
+.secondary {
+  composes: secondary from "../ui/ds.module.css";
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.key {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  resize: none;
+}
+
+.ok {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.error {
+  color: var(--down);
+  font-size: var(--fs-13);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .primary {
+    width: 100%;
+    white-space: normal;
+  }
+}

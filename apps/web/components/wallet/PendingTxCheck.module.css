@@ -1,0 +1,31 @@
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: 8px 12px;
+  border-left: 2px solid var(--accent-line);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--text-xs);
+}
+
+.note button {
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.lost {
+  margin-bottom: var(--space-3);
+  padding: 8px 12px;
+  border: 1px solid var(--down);
+  border-radius: var(--radius);
+  background: var(--down-soft);
+  color: var(--text);
+  font-size: var(--text-xs);
+}

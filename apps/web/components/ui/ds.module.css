@@ -1,0 +1,560 @@
+/*
+ * Shared primitives of the design system (docs/spec/research/p6-design-system.md §5).
+ * Screen modules take them with `composes: <name> from "../ui/ds.module.css";`, so a control
+ * looks the same on every screen and changes in one place.
+ */
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--control);
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary {
+  composes: btn;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-fill-hover);
+}
+
+/* A disabled primary is neutral, not a faded amber (which reads brown on graphite): amber marks
+ * only an action that can be taken (design system §1 rule 2). Same as Trading.module.css. */
+.primary:disabled,
+.primary[aria-disabled="true"] {
+  border-color: transparent;
+  background: var(--surface-3);
+  color: var(--text-3);
+  opacity: 1;
+}
+
+.secondary {
+  composes: btn;
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--field-line);
+  background: var(--surface-3);
+}
+
+.ghost {
+  composes: btn;
+  background: transparent;
+  color: var(--text-2);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.sm {
+  height: var(--control-sm);
+  padding: 0 10px;
+  font-size: var(--fs-13);
+}
+
+.lg {
+  height: var(--control-lg);
+  padding: 0 18px;
+}
+
+/* Fields */
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--field-h);
+  padding: 0 12px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.field input,
+.field select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: var(--fs-14);
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.help {
+  margin-top: 6px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* Segmented control */
+
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-bottom: -1px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+/* The selected tab's accent rule grows from its centre (design system §5 "Tabs", §6). */
+.tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  border-radius: 1px 1px 0 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-selected="true"],
+.tab[aria-current="page"] {
+  color: var(--text);
+}
+
+.tab[aria-selected="true"]::after,
+.tab[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Panels */
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.panelPad {
+  composes: panel;
+  padding: var(--space-4);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.panelTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+/* Stats */
+
+.stat {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.statLabel {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.statValue {
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.statStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Tables */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+/* Badges */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: var(--fs-11);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Notices: neutral panel with a leading mark, never an amber box (design system §1). */
+
+.notice {
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+/* Summary strip (design system §8): 3 to 6 stats in one panel, hairline dividers between
+ * them. Cells grow to fill each row, so a wrapped row on a phone has no empty cell. */
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--line);
+}
+
+.cell {
+  display: grid;
+  flex: 1 1 140px;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--surface);
+}
+
+.cellLabel {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cellValue {
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cellValueLg {
+  composes: cellValue;
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.cellSub {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty state: what is missing and what to do next. */
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+}
+
+.emptyTitle {
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.emptyText {
+  max-width: 60ch;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+}
+
+/* Section label inside a panel (sentence case, never upper-case tracking). */
+
+.sectionLabel {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .cell {
+    flex-basis: 40%;
+    padding: 10px 12px;
+  }
+}
+
+/* Touch screens: every control is at least 44 px tall (design system §5, WCAG 2.5.5). */
+@media (pointer: coarse) {
+  .btn,
+  .tab {
+    min-height: 44px;
+  }
+}
+
+/* A definition list: a term and what it means, two per row where there is room. */
+
+.defs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  margin: 0;
+}
+
+.defs > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.6fr) minmax(0, 1.4fr);
+  gap: var(--space-3);
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-13);
+}
+
+.defs dt {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.defs dd {
+  margin: 0;
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .defs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .defs > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+/* Loading skeleton of a screen (components/ui/Skeleton.tsx). */
+
+.skelScreen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.skelLabel {
+  display: block;
+  width: 9ch;
+  height: 10px;
+}
+
+.skelValue {
+  display: block;
+  width: 14ch;
+  height: 18px;
+  margin-top: 4px;
+}
+
+.skelRows {
+  display: grid;
+  gap: 14px;
+  padding: var(--space-5) var(--space-4) var(--space-3);
+}
+
+.skelRows > span {
+  display: block;
+  height: 12px;
+}
+
+.skelNote {
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* An empty state's outline of what will be there (Positions): faint column heads and bars. */
+
+.outline {
+  margin: 0 var(--space-4) var(--space-4);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.outlineHead,
+.outlineRow {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.outlineHead {
+  height: 36px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.outlineHead span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.outlineRow {
+  height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.outlineRow i {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  opacity: 0.55;
+}
+
+@media (max-width: 900px) {
+  .outlineHead,
+  .outlineRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .outlineHead span:nth-child(n + 5),
+  .outlineRow i:nth-child(n + 5) {
+    display: none;
+  }
+}

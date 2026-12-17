@@ -1,0 +1,262 @@
+/* Hedge (06 §6.6): the address and "Read positions" first; a card per perp with Phoenix's side
+ * and the proposed swap side by side; the caveats and disclosures small and last. */
+
+.page {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.hero {
+  composes: panel from "../ui/ds.module.css";
+  padding: var(--space-5);
+}
+
+.heroField {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 960px;
+}
+
+.heroLabel {
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.heroRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.heroInput {
+  flex: 1 1 360px;
+  height: var(--control-lg);
+}
+
+.read {
+  composes: primary lg from "../ui/ds.module.css";
+}
+
+.use {
+  composes: secondary lg from "../ui/ds.module.css";
+}
+
+.heroHelp {
+  max-width: 80ch;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* Before an address is read: a faint outline of the two halves of a result. Decorative. */
+.idle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.idle > div {
+  display: grid;
+  gap: 10px;
+  padding: var(--space-4);
+}
+
+.idle span {
+  margin-bottom: 4px;
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.idle i {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  opacity: 0.55;
+}
+
+.idle > div + div {
+  border-left: 1px dashed var(--line-strong);
+}
+
+.results {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.meta {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+/* One perp position */
+
+.card {
+  composes: panel from "../ui/ds.module.css";
+  min-width: 0;
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.cardTitle {
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+
+.tag {
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  font-weight: 500;
+}
+
+.cardBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.side + .side {
+  border-left: 1px solid var(--line);
+}
+
+.sideTitle {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1.3fr);
+  gap: var(--space-3);
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-13);
+}
+
+.rows > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.rows dt {
+  color: var(--text-3);
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.go {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.open {
+  composes: primary lg from "../ui/ds.module.css";
+}
+
+/* The caveats and the disclosures, side by side where there is room. */
+
+.fine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.caveats {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  line-height: 1.55;
+}
+
+.caveatsTitle {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.caveatList {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.caveatText {
+  display: grid;
+  gap: 4px;
+}
+
+.caveatText strong {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .fine,
+  .cardBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side + .side {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: var(--space-4);
+  }
+
+  .read,
+  .use {
+    flex: 1 1 100%;
+  }
+
+  .rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

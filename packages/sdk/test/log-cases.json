@@ -1,0 +1,127 @@
+{
+  "about": "Program-log cases checked by both parsers: packages/sdk parseLogs (test/events.test.ts) and funding_client::events::parse_logs (crates/funding-math-wasm/tests/log_cases.rs). Review finding R7-38.",
+  "program": "4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5",
+  "cases": [
+    {
+      "name": "one chunk, a real event",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program data: Anf5aXNkYa5qqnusUlnpmUrN3MsWwpbHBQB2/lA+lO2LGQAAAACgck4YCQAAAAAAAAAAAAA=",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 success"
+      ],
+      "tags": [2],
+      "undecoded": [],
+      "truncated": false
+    },
+    {
+      "name": "one chunk, an unknown tag",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program data: YQ==",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 success"
+      ],
+      "tags": [],
+      "undecoded": ["61"],
+      "truncated": false
+    },
+    {
+      "name": "two chunks: their bytes concatenated, undecoded",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program data: Anf5aXNkYa5qqnusUlnpmUrN3MsWwpbHBQB2/lA+lO2LGQAAAACgck4YCQAAAAAAAAAAAAA= AQ==",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 success"
+      ],
+      "tags": [],
+      "undecoded": [
+        "0277f969736461ae6aaa7bac5259e9994acddccb16c296c7050076fe503e94ed8b1900000000a0724e18090000000000000000000001"
+      ],
+      "truncated": false
+    },
+    {
+      "name": "a chunk that is not base64: the line's text",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program data: AQ== !!",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 success"
+      ],
+      "tags": [],
+      "undecoded": ["41513d3d202121"],
+      "truncated": false
+    },
+    {
+      "name": "non-canonical padding bits are not base64",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program data: AB==",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 success"
+      ],
+      "tags": [],
+      "undecoded": ["41423d3d"],
+      "truncated": false
+    },
+    {
+      "name": "an empty data line",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program data: ",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 success"
+      ],
+      "tags": [],
+      "undecoded": [""],
+      "truncated": false
+    },
+    {
+      "name": "another program's data and a CPI's data are ignored",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program data: Anf5aXNkYa5qqnusUlnpmUrN3MsWwpbHBQB2/lA+lO2LGQAAAACgck4YCQAAAAAAAAAAAAA=",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 invoke [2]",
+        "Program data: YQ==",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program data: Anf5aXNkYa5qqnusUlnpmUrN3MsWwpbHBQB2/lA+lO2LGQAAAACgck4YCQAAAAAAAAAAAAA=",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 success"
+      ],
+      "tags": [2],
+      "undecoded": [],
+      "truncated": false
+    },
+    {
+      "name": "an invoke line with a malformed id is not an invoke",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program abc invoke [2]",
+        "Program data: Anf5aXNkYa5qqnusUlnpmUrN3MsWwpbHBQB2/lA+lO2LGQAAAACgck4YCQAAAAAAAAAAAAA=",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 success"
+      ],
+      "tags": [2],
+      "undecoded": [],
+      "truncated": false
+    },
+    {
+      "name": "only '<id> success' or '<id> failed\u2026' ends an invocation",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 foo failed",
+        "Program data: Anf5aXNkYa5qqnusUlnpmUrN3MsWwpbHBQB2/lA+lO2LGQAAAACgck4YCQAAAAAAAAAAAAA=",
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 failed: custom program error: 0x1",
+        "Program data: Anf5aXNkYa5qqnusUlnpmUrN3MsWwpbHBQB2/lA+lO2LGQAAAACgck4YCQAAAAAAAAAAAAA="
+      ],
+      "tags": [2],
+      "undecoded": [],
+      "truncated": false
+    },
+    {
+      "name": "truncated logs",
+      "logs": [
+        "Program 4w1XqfqKjV1sVotEqr5UL7n5TRhVMg49wnLYqoG3qxY5 invoke [1]",
+        "Program data: Anf5aXNkYa5qqnusUlnpmUrN3MsWwpbHBQB2/lA+lO2LGQAAAACgck4YCQAAAAAAAAAAAAA=",
+        "Log truncated"
+      ],
+      "tags": [2],
+      "undecoded": [],
+      "truncated": true
+    }
+  ]
+}

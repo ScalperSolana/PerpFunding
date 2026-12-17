@@ -1,0 +1,573 @@
+/* Spread markets (06 §6.5 "Spread markets", Q145): the market view at /app/spreads and the
+ * arbitrage planner at /app/spreads/plan. Read-only; no spread market exists on-chain. */
+
+.dim {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.unit {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-size: var(--fs-13);
+  font-weight: 500;
+}
+
+.attribution {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.attribution:hover {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+}
+
+.link {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+}
+
+/* Market view and planner tabs */
+
+.tabs {
+  composes: tabs from "../ui/ds.module.css";
+  margin-bottom: var(--space-3);
+}
+
+.tab {
+  composes: tab from "../ui/ds.module.css";
+}
+
+/* Asset picker */
+
+.pickRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.picker {
+  composes: segmented from "../ui/ds.module.css";
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.pick {
+  display: grid;
+  gap: 0;
+  min-width: 112px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pick b {
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.pick span {
+  color: var(--text-3);
+  font-size: var(--fs-11);
+}
+
+.pick:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.pick:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: var(--fs-11);
+  font-weight: 600;
+}
+
+.chip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+/* Panels */
+
+.panel {
+  composes: panel from "../ui/ds.module.css";
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-bottom: var(--space-3);
+  padding: var(--space-4);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.panelTitle {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+/* The spread now */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.heroMain {
+  composes: panel;
+  margin-bottom: 0;
+  border-color: var(--accent-line);
+}
+
+.heroLabel {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.heroRate {
+  font-size: var(--fs-28);
+  font-weight: 600;
+  line-height: 36px;
+}
+
+.heroSub {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  composes: badge from "../ui/ds.module.css";
+  border: 1px solid var(--line-strong);
+  color: var(--text-2);
+}
+
+.badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.badge[data-tone="ok"] i {
+  background: var(--accent);
+}
+
+.badge[data-tone="wait"] i {
+  background: var(--info);
+}
+
+.badge[data-tone="warn"] {
+  border-color: var(--warn);
+  color: var(--text);
+}
+
+.badge[data-tone="warn"] i {
+  background: var(--warn);
+}
+
+.leg {
+  composes: panel;
+  align-content: start;
+  margin-bottom: 0;
+}
+
+.legHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.legName {
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.legRate {
+  font-size: var(--fs-20);
+  font-weight: 600;
+}
+
+.rows {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.rows > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--space-3);
+  font-size: var(--fs-13);
+}
+
+.rows dt {
+  color: var(--text-3);
+}
+
+.rows dd {
+  margin: 0;
+  text-align: right;
+}
+
+.total {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.direction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: var(--fs-13);
+}
+
+.direction strong {
+  font-weight: 600;
+}
+
+.cta {
+  composes: secondary sm from "../ui/ds.module.css";
+  margin-left: auto;
+  text-decoration: none;
+}
+
+/* CoinGecko context */
+
+.context {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.context > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.contextTitle {
+  color: var(--text-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+}
+
+.note {
+  max-width: 90ch;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 90ch;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.list strong {
+  color: var(--text);
+}
+
+.rangeTabs {
+  composes: segmented from "../ui/ds.module.css";
+  display: inline-flex;
+}
+
+.rangeTabs button {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+
+.rangeTabs button[aria-pressed="true"] {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+/* Planner */
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  margin-bottom: var(--space-3);
+}
+
+.layout > .panel {
+  margin-bottom: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.label {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.help {
+  color: var(--text-3);
+  font-size: var(--fs-12);
+}
+
+.error {
+  color: var(--down);
+  font-size: var(--fs-12);
+}
+
+.inputWrap {
+  composes: inputWrap from "../trading/Trading.module.css";
+}
+
+.select {
+  composes: select from "../trading/Trading.module.css";
+}
+
+.result {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.step[data-off] {
+  border-style: dashed;
+}
+
+.stepNo {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text-2);
+  font-size: var(--fs-12);
+}
+
+.stepBody {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stepTitle {
+  font-size: var(--fs-13);
+  font-weight: 600;
+}
+
+.stepText {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.stepLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--fs-13);
+}
+
+.warn {
+  color: var(--text);
+  font-size: var(--fs-13);
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .heroMain {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero,
+  .context {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .picker {
+    display: flex;
+    width: 100%;
+  }
+
+  .pick {
+    flex: 1 1 22%;
+    min-width: 0;
+  }
+
+  .chip {
+    margin-left: 0;
+  }
+
+  .cta {
+    margin-left: 0;
+  }
+}
+
+/* "Lock the Phoenix leg", as "Lock the carry" */
+
+.lock {
+  display: grid;
+  gap: 4px;
+  max-width: 420px;
+  margin-top: var(--space-2);
+}
+
+.lockBtn {
+  composes: primary from "../ui/ds.module.css";
+  justify-content: center;
+  width: 100%;
+}
+
+/* Arbitrage screener */
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+}
+
+.table th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table tr[data-selected] td {
+  background: var(--accent-soft);
+}
+
+.flag {
+  composes: badge from "../ui/ds.module.css";
+  border: 1px solid var(--warn);
+  color: var(--text);
+}
+
+.rowBtn {
+  composes: secondary sm from "../ui/ds.module.css";
+}
+
+.rowBtn[aria-pressed="true"] {
+  border-color: var(--accent-line);
+  color: var(--text);
+}

@@ -1,0 +1,78 @@
+.figure {
+  --readout-h: 22px;
+  position: relative;
+  margin: 0;
+}
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  height: var(--readout-h);
+  font-size: var(--text-xs);
+  color: var(--text);
+}
+
+/* One line at any width: the readout's height is fixed so hovering never shifts the layout. */
+.readout > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dim {
+  color: var(--text-3);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 72px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.zero {
+  stroke: var(--chart-zero);
+  stroke-width: 1px;
+  stroke-dasharray: 3 4;
+}
+
+.cross {
+  stroke: var(--text-3);
+  stroke-width: 1px;
+}
+
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface);
+  pointer-events: none;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-3);
+}
+
+.empty {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+}
